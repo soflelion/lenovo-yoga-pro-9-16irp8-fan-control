@@ -1,0 +1,16 @@
+# Machine-specific / private data (never published)
+logs/
+acpi/
+NOTES.md
+RECHERCHE-hardware.md
+pawnio-module/
+
+# Third-party binaries: downloaded by tools/fetch-modules.ps1 (hash-verified)
+modules/*.bin
+modules/COPYING
+tools/iasl/
+tools/*.zip
+
+# Python
+__pycache__/
+*.pyc
