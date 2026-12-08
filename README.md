@@ -1,4 +1,6 @@
-# Ventilo — fan control for the Lenovo Yoga Pro 9 16IRP8 (83BY)
+# Lenovo Yoga Pro 9 16IRP8 (83BY) fan control — Ventilo
+
+**Lenovo Yoga Pro 9 16IRP8** · also sold as **Yoga Pro 9i Gen 8 (16")** · machine type **83BY** · Intel Core i9-13905H / i7-13705H · RTX 4050/4060/4070 · BIOS KVCN44WW · Windows 10/11
 
 Lenovo gives no way to control the fans of the **Yoga Pro 9 16IRP8** (machine type **83BY**):
 no WMI fan methods, a broken Intel DPTF fan participant, nothing in Vantage. FanControl,
@@ -26,7 +28,7 @@ directly through the embedded controller, from a small window or a keyboard shor
 ## Install
 
 ```powershell
-git clone https://github.com/soflelion/ventilo.git
+git clone https://github.com/soflelion/lenovo-yoga-pro-9-16irp8-fan-control.git ventilo
 cd ventilo
 powershell -ExecutionPolicy Bypass -File tools\fetch-modules.ps1     # official signed PawnIO modules, hash-checked
 powershell -ExecutionPolicy Bypass -File tools\create-shortcuts.ps1  # desktop shortcuts
