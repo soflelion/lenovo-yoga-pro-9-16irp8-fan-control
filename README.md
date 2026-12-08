@@ -70,6 +70,34 @@ Safety measures in the code: write whitelist limited to the two duty registers, 
 duty would stop the fans), watchdog that hands control back to the firmware if a fan stays
 abnormally slow, no temperature reading → no write.
 
+## Documentation
+
+| Document | Content |
+|---|---|
+| [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md) | English summary: why Lenovo exposes nothing, I2EC access, full register map, firmware fan-control behaviour, pitfalls, registers never to write, thermal modes via `EnergyDrv`. |
+| [docs/lab-notebook-fr.md](docs/lab-notebook-fr.md) | Complete French lab notebook, chronological: ACPI/DSDT analysis, WMI survey, PawnIO, first reads, register mapping under load, write tests, driver design, mistakes and corrections. |
+| [docs/shutdown-investigation-fr.md](docs/shutdown-investigation-fr.md) | French investigation of the sudden power-offs seen on this model (see below). |
+| [docs/data/](docs/data/) | Raw measurements: fan logs under load, EC memory snapshots, write-test timeline, PWM block dump. |
+
+## Sudden shutdowns on the Yoga Pro 9 16IRP8?
+
+Ventilo was born from a 16IRP8 that powered off instantly under load (Windows logs
+*Kernel-Power 41* with `BugcheckCode = 0`, no minidump, no blue screen). The full investigation is in
+[docs/shutdown-investigation-fr.md](docs/shutdown-investigation-fr.md) (French). In short, on that machine:
+
+- the BIOS (already the latest, KVCN44WW) and Intel's Raptor Lake degradation (desktop parts only)
+  were ruled out;
+- cut-offs happened on AC **and** on battery, and **plugging the charger in powered the laptop off
+  about one time in five**, at any battery level. This points to the motherboard power stage
+  (DC-in, charger IC, input/VRM capacitors) rather than the CPU; a twin 14IRP8 was documented with
+  failed tantalum capacitors in that area;
+- the CPU sitting at "100 °C" is not proof of a thermal trip: the digital sensor cannot report more
+  than Tjmax, and this chassis reaches 100 °C under turbo even when new;
+- what helped: capping CPU power (35-45 W, turbo limited) and stronger cooling. Ventilo provides the
+  latter; it does not fix a hardware fault.
+
+The article explains how to check this on your own machine from the Windows event log.
+
 ## Other models
 
 The Yoga Pro 9 14IRP8 (83BU), Slim Pro 9 16IRP8 (83C0) and similar Gen 8 machines may share the

@@ -1,0 +1,4 @@
+2026-12-08T22:54:50 attente du demarrage de fanmon (max 180 s)
+2026-12-08T22:54:58 PHASE A debut (etat actuel) | Bouton ventilateurs : inactif | mode thermique : eco | turbo Windows : secteur=2 batterie=2 (0 = coupe)
+2026-12-08T22:57:02 PHASE B debut | Ventilateurs ACTIVES : mode perf, turbo coupe.
+2026-12-08T22:59:02 FIN | Retour a la normale : mode eco, turbo restaure.
