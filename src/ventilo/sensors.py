@@ -22,9 +22,12 @@ class CpuTemp:
         self.mod = PawnIOModule(module_path)
         tgt = self.mod.execute("ioctl_read_msr", [MSR_IA32_TEMPERATURE_TARGET], 1)[0]
         self.tjmax = (tgt >> 16) & 0xFF or 100
+        self.throttling = False
 
     def package_c(self) -> int:
         v = self.mod.execute("ioctl_read_msr", [MSR_IA32_PACKAGE_THERM_STATUS], 1)[0]
+        # bit 0 : le processeur est en ce moment au seuil de bridage thermique (TCC / PROCHOT)
+        self.throttling = bool(v & 1)
         return self.tjmax - ((v >> 16) & 0x7F)
 
     def close(self) -> None:

@@ -46,6 +46,7 @@ Command line (from `src\`):
 
 ```powershell
 python -m ventilo.fancontrol set curve      # or auto | max | fixed 70
+python -m ventilo.fancontrol set curve 40 70  # boosted curve from 40 C, progression 70 (0 slow - 100 fast)
 python -m ventilo.fancontrol status
 python -m ventilo.fancontrol stop           # back to firmware control
 python -m ventilo.probe fans                # (admin) read both fan speeds once
@@ -119,8 +120,14 @@ I2EC protocol; chromium-EC and Zephyr for the ITE PWM register layout.
 ## Français
 
 Ventilo permet de piloter les deux ventilateurs du **Lenovo Yoga Pro 9 16IRP8 (83BY)**, que Lenovo
-n'expose nulle part. Petite fenêtre (Ctrl+Alt+F) ou raccourci (Ctrl+Alt+V) : Auto, Courbe renforcée,
-Maximum, vitesse fixe, avec températures et régimes en direct. Il ne peut qu'accélérer les
+n'expose nulle part. Petite fenêtre (Ctrl+Alt+F) ou raccourci (Ctrl+Alt+V) : Auto, Courbe renforcée
+(début réglable de 40 à 70 °C, progression lente à rapide, plein régime garanti dès 92 °C et
+immédiat dès 93 °C ; lissée pour ne pas pomper, réactivité calme / normale / réactive ; second
+ventilateur décalé de 4 % contre le battement), Maximum, vitesse fixe, avec
+températures et régimes en direct, graphique de la courbe et alerte de bridage thermique
+(PROCHOT). Un journal d'une ligne par seconde (`%LOCALAPPDATA%\ventilo\journal.csv`, 2 Mo au
+plus, écrit sur disque à chaque ligne pour survivre à une coupure) et `pics.csv`, un résumé de
+chaque épisode au-dessus de 90 °C. Il ne peut qu'accélérer les
 ventilateurs et rend la main au firmware s'il s'arrête. Il refuse d'écrire sur tout autre modèle.
 Installation : voir « Install » ci-dessus (PawnIO + Python, puis les deux scripts). À vos risques.
 
